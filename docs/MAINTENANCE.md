@@ -60,12 +60,14 @@ Notes:
 - **README contract:** [.github/workflows/readme.yml](../.github/workflows/readme.yml) — lightweight README contract validation.
 - **Dependency freshness:** [.github/workflows/dependency-freshness.yml](../.github/workflows/dependency-freshness.yml) — weekly or manual dispatch.
 - **Release:** [.github/workflows/release.yml](../.github/workflows/release.yml) — listens for successful `validate` runs caused by tag pushes in a `workflow_run` context. For trust-boundary safety it checks out the default ref (not `workflow_run.head_sha`), uses `fetch-depth: 0` with `persist-credentials: false`, fetches tags, and verifies exactly one `vX.Y.Z` tag points at the validated commit SHA before publishing generated GitHub release notes. Actions are SHA-pinned.
-- **Branch protection:** `main` is PR-only. GitHub enforces up-to-date
-  `quality`, all three `python-compat` matrix checks, and the README `validate`
-  check; administrators cannot bypass it, force pushes and deletions are
-  disabled, and conversations must be resolved. Actions use explicit Python
-  versions; runner override via `RUNNER_X86_64` repo variable. Repository
-  settings require SHA-pinned actions.
+- **Branch protection:** `main` is PR-only. GitHub enforces `quality`, all
+  three `python-compat` matrix checks, and the README `validate` check;
+  strict up-to-date-before-merge is disabled (2026-12-19) to reduce
+  Dependabot/PR BEHIND churn while keeping required checks. Administrators
+  cannot bypass required checks, force pushes and deletions are disabled, and
+  conversations must be resolved. Actions use explicit Python versions; runner
+  override via `RUNNER_X86_64` repo variable. Repository settings require
+  SHA-pinned actions.
 
 ## Volatility
 
